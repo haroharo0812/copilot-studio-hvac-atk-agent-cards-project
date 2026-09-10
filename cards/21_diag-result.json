@@ -1,0 +1,83 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "🔍 診断結果",
+      "weight": "Bolder",
+      "size": "Medium"
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "機種系列", "value": "${seriesName}" },
+        { "title": "エラーコード", "value": "${errorCode}" },
+        { "title": "重大度", "value": "${severity}" }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "attention",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "⚠ 安全上の注意",
+          "weight": "Bolder",
+          "color": "Attention"
+        },
+        {
+          "type": "TextBlock",
+          "text": "${safetyNote}",
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "想定原因",
+      "weight": "Bolder",
+      "spacing": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${cause}",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "対処手順",
+      "weight": "Bolder",
+      "spacing": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${action}",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "解決しない場合",
+      "weight": "Bolder",
+      "spacing": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${escalation}",
+      "wrap": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "✔ 解決した",
+      "data": { "actionSubmitId": "diag_result_v1_resolved", "diagOutcome": "resolved" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "解決しなかった",
+      "data": { "actionSubmitId": "diag_result_v1_unresolved", "diagOutcome": "unresolved" }
+    }
+  ]
+}

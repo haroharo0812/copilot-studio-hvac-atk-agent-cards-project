@@ -1,0 +1,21 @@
+{
+  "name": "hvac-agent-cards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "保守点検アシスタント（メンテナビ）Adaptive Card 資産管理プロジェクト - Copilot Studio 貼付用カードのテンプレート管理・検証・ビルド",
+  "type": "module",
+  "scripts": {
+    "build": "tsx src/build.ts",
+    "check": "tsx src/build.ts --strict",
+    "img": "tsx src/img2base64.ts"
+  },
+  "dependencies": {
+    "adaptivecards-templating": "^2.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "sharp": "^0.33.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4"
+  }
+}

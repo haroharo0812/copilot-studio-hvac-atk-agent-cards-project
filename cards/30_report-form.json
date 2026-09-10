@@ -1,0 +1,94 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "📝 点検・作業報告",
+      "weight": "Bolder",
+      "size": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "現場作業の完了後に入力してください。",
+      "wrap": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "Input.Text",
+      "id": "siteName",
+      "label": "顧客名・現場名",
+      "isRequired": true,
+      "errorMessage": "顧客名・現場名は必須です",
+      "maxLength": 100,
+      "placeholder": "例: ○○ビル 本館"
+    },
+    {
+      "type": "Input.Text",
+      "id": "equipmentId",
+      "label": "設備ID（管理番号）",
+      "isRequired": true,
+      "errorMessage": "設備IDは必須です",
+      "maxLength": 30,
+      "placeholder": "例: AC-0123"
+    },
+    {
+      "type": "Input.Date",
+      "id": "workDate",
+      "label": "作業日",
+      "isRequired": true,
+      "errorMessage": "作業日は必須です"
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "workType",
+      "label": "作業種別",
+      "style": "compact",
+      "isRequired": true,
+      "errorMessage": "作業種別を選択してください",
+      "choices": [
+        { "title": "簡易点検（フロン法）", "value": "簡易点検" },
+        { "title": "定期点検（フロン法）", "value": "定期点検" },
+        { "title": "修理・故障対応", "value": "修理・故障対応" },
+        { "title": "その他作業", "value": "その他作業" }
+      ]
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "leakSign",
+      "label": "冷媒漏えいの兆候",
+      "style": "expanded",
+      "isRequired": true,
+      "errorMessage": "漏えい兆候の有無を選択してください",
+      "choices": [
+        { "title": "なし", "value": "なし" },
+        { "title": "あり（要再確認）", "value": "あり（要再確認）" },
+        { "title": "あり（漏えい確認）", "value": "あり（漏えい確認）" }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "detail",
+      "label": "作業内容・所見",
+      "isMultiline": true,
+      "maxLength": 500,
+      "placeholder": "実施内容、交換部品、測定値、気付いた点など"
+    },
+    {
+      "type": "Input.Toggle",
+      "id": "needsAction",
+      "title": "上長への対応依頼（異常あり・判断が必要）",
+      "valueOn": "true",
+      "valueOff": "false",
+      "value": "false"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "報告を送信",
+      "data": { "actionSubmitId": "report_form_v1_submit" }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "保守点検アシスタント（メンテナビ）",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "ご用件を選択してください。",
+      "wrap": true,
+      "spacing": "Small"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "🔍 エラーコード診断",
+      "data": { "actionSubmitId": "menu_v1_diagnosis", "menuChoice": "diagnosis" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "📝 点検・作業報告",
+      "data": { "actionSubmitId": "menu_v1_report", "menuChoice": "report" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "📅 フロン点検期限の照会",
+      "data": { "actionSubmitId": "menu_v1_deadline", "menuChoice": "deadline" }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "✅ 報告を受け付けました",
+      "weight": "Bolder",
+      "size": "Medium",
+      "color": "Good"
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "報告ID", "value": "${reportId}" },
+        { "title": "顧客名・現場名", "value": "${siteName}" },
+        { "title": "設備ID", "value": "${equipmentId}" },
+        { "title": "作業日", "value": "${workDate}" },
+        { "title": "作業種別", "value": "${workType}" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "${followUpNote}",
+      "wrap": true,
+      "spacing": "Medium"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "メニューへ戻る",
+      "data": { "actionSubmitId": "report_ack_v1_menu" }
+    }
+  ]
+}

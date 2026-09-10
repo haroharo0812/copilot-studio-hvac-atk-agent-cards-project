@@ -1,0 +1,29 @@
+{
+  "summary": "30日以内に期限を迎える点検が 3 件あります（基準日: 2026-08-16）。",
+  "items": [
+    {
+      "equipmentName": "ビルマル室外機 VRF-07",
+      "customerName": "○○ビル管理",
+      "location": "本館屋上",
+      "dueDate": "2026-08-20",
+      "inspectionKind": "簡易点検",
+      "overdue": false
+    },
+    {
+      "equipmentName": "チラー CH-02",
+      "customerName": "△△工場",
+      "location": "第2棟機械室",
+      "dueDate": "2026-08-10",
+      "inspectionKind": "定期点検",
+      "overdue": true
+    },
+    {
+      "equipmentName": "パッケージ PA-15",
+      "customerName": "□□商事",
+      "location": "3F事務所",
+      "dueDate": "2026-09-05",
+      "inspectionKind": "簡易点検",
+      "overdue": false
+    }
+  ]
+}

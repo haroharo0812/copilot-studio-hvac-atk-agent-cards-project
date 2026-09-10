@@ -1,0 +1,50 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "🔍 エラーコード診断",
+      "weight": "Bolder",
+      "size": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "機種系列とエラーコードを入力してください。",
+      "wrap": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "seriesId",
+      "label": "機種系列",
+      "style": "compact",
+      "isRequired": true,
+      "errorMessage": "機種系列を選択してください",
+      "choices": [
+        { "title": "ルームエアコン", "value": "RA" },
+        { "title": "業務用パッケージエアコン", "value": "PA" },
+        { "title": "ビル用マルチエアコン", "value": "VRF" },
+        { "title": "業務用冷凍・冷蔵機器", "value": "RF" },
+        { "title": "チラー・熱源機", "value": "CH" }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "errorCode",
+      "label": "エラーコード",
+      "placeholder": "例: E7 / U4-01 / H06",
+      "isRequired": true,
+      "errorMessage": "エラーコードを入力してください",
+      "maxLength": 20
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "診断する",
+      "data": { "actionSubmitId": "diag_input_v1_submit" }
+    }
+  ]
+}
